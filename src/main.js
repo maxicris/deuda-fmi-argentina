@@ -1,9 +1,9 @@
 import '@fontsource-variable/manrope'
 import '@fontsource/ibm-plex-mono/latin-500.css'
 import './style.css'
-import {updateCounter} from './counter.js'
-import data from './data.json'
-import {draw} from './scene.js'
+import {updateCounter} from './counter/counter.js'
+import data from '../data/data.json'
+import {draw} from './scene/scene.js'
 const $=s=>document.querySelector(s)
 const start=Date.now()
 const fmt=(n,d=0)=>n.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d})

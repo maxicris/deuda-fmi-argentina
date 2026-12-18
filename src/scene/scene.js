@@ -1,8 +1,8 @@
 import {interaction} from './grab.js'
 import {createBundles} from './bundles.js'
 import * as T from 'three'
-import frontURL from './front.webp'
-import backURL from './back.webp'
+import frontURL from '../assets/bills/front.webp'
+import backURL from '../assets/bills/back.webp'
 
 // A continuous solid with subtly layered edges. The two faces use separate UVs.
 function makeEdge(){

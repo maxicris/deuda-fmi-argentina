@@ -4,7 +4,7 @@ export default {
  plugins:[{
   name:'actualizar-fmi',
   configureServer(server){
-   const refresh=()=>execFile(process.execPath,['update.js'],(err)=>{
+   const refresh=()=>execFile(process.execPath,['scripts/update.js'],(err)=>{
     if(err)console.warn('FMI no disponible. Se conserva la última lectura.',err.message)
    })
    refresh()
