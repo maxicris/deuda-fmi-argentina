@@ -1,5 +1,7 @@
 # Deuda de Argentina con el FMI
 
+[Abrir la web](https://maxicris.github.io/deuda-fmi-argentina/)
+
 Visualización interactiva hecha con Three.js y Vite. El monto central suma al capital pendiente una estimación de los intereses y recargos desde que se registró el saldo. El contador inferior muestra cuánto corresponde al tiempo de tu visita.
 
 ![Interfaz con la deuda estimada, los billetes en 3D y el contador de intereses de la visita](./docs/Vista.png)
@@ -24,6 +26,10 @@ Abrí la dirección que muestra Vite. Para generar una versión local que puedas
 - `data/` conserva la última lectura del FMI.
 - `scripts/` contiene el actualizador y el generador del HTML autónomo.
 - `docs/` incluye la captura de la interfaz.
+
+## Publicación
+
+GitHub Actions compila y publica `dist/` en GitHub Pages cuando se suben cambios a `main`. También se puede iniciar la publicación manualmente desde Actions. La web usa los datos guardados en el repositorio. Para renovarlos, ejecutá `npm run update` y subí el cambio de `data/data.json`.
 
 ## De dónde salen los datos
 
