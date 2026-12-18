@@ -1,0 +1,24 @@
+footer{bottom:3.4dvh;text-align:center}
+#mechanical{--count:3;display:flex;align-items:center;justify-content:center;position:relative;width:min(96vw,68dvh,680px);aspect-ratio:3.18;container-type:inline-size;color:#ffefd9;filter:drop-shadow(0 6px 10px #320900aa)}
+/* Scale the side rails independently so the corner hardware stays round. */
+#mechanical::before{content:"";position:absolute;inset:0;z-index:-1;border-image:url(./plate.png) 96 fill / 7.5cqw stretch}
+.sentence{width:84%;font-size:3.05cqw;font-weight:700;letter-spacing:-.025em;line-height:1.2}
+.readout,#digits{display:flex;align-items:center;justify-content:center}
+.readout{height:12cqw;margin:.95cqw 0;gap:1.4cqw;font-size:min(7.5cqw,calc(64cqw / (var(--count) + 1.7)));font-weight:800;letter-spacing:-.05em;white-space:nowrap}
+#digits{font-size:1.25em;color:#ff921e;gap:.15cqw}
+.tile,.flap,.lower{background:url(./tile.png) center/100% 100%;display:grid;place-items:center}
+.tile{width:.85em;height:1.23em;border-radius:.11em;overflow:hidden;position:relative;perspective:450px;letter-spacing:-.04em;padding-right:.04em;line-height:1}
+.tile:after{content:'';position:absolute;top:50%;width:100%;border-top:1px solid #100500bb}
+.flap,.lower{position:absolute;inset:0;clip-path:inset(0 0 50%);padding-right:.04em}
+.lower{clip-path:inset(50% 0 0)}
+.dot{align-self:flex-end;line-height:.95}
+@media(max-width:600px){
+ #mechanical{width:96vw;aspect-ratio:2.72}
+ .sentence{font-size:3.5cqw}
+ .readout{margin:1.4cqw 0}
+ footer{bottom:4dvh}
+}
+@media(max-height:500px){footer{bottom:1dvh}#mechanical{width:min(96vw,88dvh);aspect-ratio:3.18}.sentence{font-size:3.25cqw}.readout{margin:.3cqw 0}}
+#time{font-weight:600;font-variant-numeric:tabular-nums;color:#ffab55;white-space:nowrap}
+.intro{font-weight:450;letter-spacing:-.012em;text-wrap:balance}
+@media(max-width:600px){.intro{font-size:3.38cqw}.readout{font-size:min(9cqw,calc(64cqw / (var(--count) + 1.7)));height:14cqw}}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Deuda actual de la Argentina con el FMI</title></head>
+<body>
+<div id="scene" aria-hidden="true"></div>
+<header>
+<button id="info"><span class="i">i</span> Fuentes y cálculo</button></header>
+<main>
+<h1>Deuda actual de la Argentina con el FMI</h1>
+<div class="amount">US$ <span id="total"></span></div>
+<div class="estimate"><span class="pulse"></span>Estimación en tiempo real</div>
+</main>
+<footer>
+<section id="mechanical">
+<div class="sentence">
+<div class="intro">Entraste hace <time id="time" datetime="PT0S">0 segundos</time>. Se sumaron...</div>
+<div class="readout"><span>US$</span><div id="digits" aria-hidden="true"></div></div>
+<div>a la deuda</div>
+</div>
+
+</section>
+</footer>
+<dialog aria-labelledby="sources">
+<div class="heading"><h2 id="sources">Fuentes y cálculo</h2><button id="close" aria-label="Cerrar">×</button></div>
+<article>
+<p>El FMI publica el capital pendiente. Para estimar el total que ves en pantalla, le sumamos una parte proporcional de los intereses y recargos proyectados.</p>
+<h3>1. Del saldo oficial a dólares</h3>
+<p id="detail"></p>
+<p id="conversion"></p>
+<div class="math" id="capital"></div>
+<p>En la tabla del FMI, buscá «Argentina» y leé la última columna. En la cotización, buscá «SDR1 = US$». Las tablas pueden mostrar fechas más recientes que esta versión.</p>
+<div class="links"><a href="https://www.imf.org/external/np/fin/tad/balmov2.aspx?type=TOTAL" target="_blank" rel="noopener">Saldo del FMI ↗</a> <a href="https://www.imf.org/external/np/fin/data/rms_sdrv.aspx" target="_blank" rel="noopener">Cotización del DEG ↗</a></div>
+<h3>2. Cuánto estimamos por segundo</h3>
+<p>Usamos tres cargos de la Cuenta de Recursos Generales (GRA) que el FMI proyectó el 30 de noviembre de 2026 para el 1 de febrero de 2027.</p>
+<dl id="charges"></dl>
+<p>El cargo básico corresponde al uso del crédito. Los recargos dependen del monto prestado y del tiempo que supera ciertos límites. Excluimos los pagos de capital y los cargos netos por DEG, que corresponden a otra cuenta.</p>
+<p>Repartimos esos cargos por igual entre los 92 días de noviembre de 2026 a enero de 2027. Cada día tiene 86.400 segundos.</p>
+<div class="math" id="average"></div>
+<p>La proyección es anterior al desembolso de diciembre. El promedio puede variar cuando el FMI revise los cargos.</p>
+<a href="https://www.imf.org/external/np/fin/tad/extforth.aspx?category=forth&date1key=2026-11-30&extend=y&memberkey1=30&overforth=f&schedule=exp&trxtype=repchg&year=2026" target="_blank" rel="noopener">Proyección del FMI al 30/11/2026 ↗</a>
+<h3>3. Cómo se mueven los contadores</h3>
+<p id="origin"></p>
+<div class="math" id="example"></div>
+<p>El contador inferior usa los segundos desde que abriste la página. Ese importe ya está incluido en el total central. Al recargar, solo se reinicia el contador de tu visita.</p>
+<p>Calculamos con todos los decimales y redondeamos al mostrar dólares enteros. El reloj del dispositivo determina el tiempo transcurrido, incluso en segundo plano.</p>
+<h3>Qué queda fuera de la estimación</h3>
+<p>El FMI no informa una deuda por segundo. Este archivo mantiene fijos el capital, la cotización y el promedio hasta que se actualizan los datos. No calcula intereses sobre intereses ni incorpora pagos, desembolsos o cambios de tasa posteriores al corte. Al cambiar la fecha del saldo, la simulación vuelve a partir del nuevo capital.</p>
+</article></dialog>
+<script type="module" src="./main.js"></script></body></html>

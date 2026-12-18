@@ -1,0 +1,63 @@
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;overflow:hidden;background:linear-gradient(#c3e2ff,#edf7ff 48%,#bddfff);color:#091f42;font:500 16px 'Manrope Variable',sans-serif}
+#scene,canvas{position:absolute;inset:0;width:100%;height:100%}
+header,footer,main{position:absolute;left:0;right:0;display:flex;align-items:center}
+header{justify-content:flex-end;top:4.5vh;padding:0 4vw}
+button,.elapsed,.panel{display:flex;align-items:center;gap:10px}
+
+
+button{font:700 14px 'Manrope Variable',sans-serif;color:inherit;background:#ffffff70;border:1px solid #ffffffb0;border-radius:30px;padding:11px 17px;cursor:pointer}
+button:hover{background:white}
+.i{border:1.5px solid;border-radius:50%;width:17px;height:17px;line-height:14px}
+main{top:50%;transform:translateY(-50%);text-align:center;flex-direction:column;pointer-events:none}
+h1{text-align:center;text-wrap:balance;padding:0 4vw;font-size:clamp(20px,2.1vw,42px);font-weight:600;letter-spacing:-.045em;margin:0}
+.amount{font-size:min(9.1vw,15vh);letter-spacing:-.067em;font-weight:800;line-height:1.23;white-space:nowrap}
+
+footer{justify-content:center;bottom:5vh}
+.panel,
+.panel{border-radius:24px;padding:19px 30px;gap:25px}
+.elapsed{font:500 18px 'IBM Plex Mono',monospace}
+.pulse{width:9px;height:9px;border-radius:50%;background:#116bfe;box-shadow:0 0 0 5px #126bff18}
+.cost{border-left:1px solid #ced9e5;padding-left:25px;font-size:14px;font-weight:600}
+strong{display:block;font-size:30px;color:#105add;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#close{position:absolute;right:4vw;width:44px;height:44px;justify-content:center;font-size:18px;padding:0}
+
+[hidden]{display:none}
+dialog{width:min(485px,93vw);border:0;border-radius:24px;color:inherit;padding:30px;line-height:1.55;font-size:15px}
+dialog::backdrop{background:#06193066;backdrop-filter:blur(6px)}
+#close{right:15px;top:15px;font-size:26px}
+h2{margin:0}h3{margin-bottom:0}dialog p{margin:8px 0 14px}a{color:#105add}
+@media(max-width:700px){
+header{top:3vh}button{font-size:12px;padding:9px 12px}
+.amount{font-size:9.7vw;margin:1vh 0}
+footer{bottom:3vh}.panel{flex-direction:column;gap:8px;text-align:center;padding:14px 18px}.cost{border:none;padding:0;font-size:13px}.elapsed{font-size:14px}
+}
+@media(max-height:520px){header{top:2vh}.panel{flex-direction:row;padding:8px 14px}strong{font-size:18px}h1{font-size:16px}}
+body{background:radial-gradient(ellipse 85% 53% at 50% 102%,#ff7618,#ad2210 44%,transparent 100%),linear-gradient(#0f0c12,#1b1014 45%,#59150c);color:#fff6e8}
+header,main{text-shadow:0 2px 14px #120907}
+
+
+button,.panel,dialog{background:#1b1212f5;border:1px solid #ffe4c740;box-shadow:0 8px 36px #16050050}
+button:hover{background:#523326}
+strong,a{color:#ff9956}
+.pulse{background:#ff7135;box-shadow:0 0 0 5px #ff712a26,0 0 13px #ff7436}
+.cost{border-color:#ffdbc636}
+
+.amount{font-variant-numeric:tabular-nums}
+.estimate{display:flex;align-items:center;gap:10px;color:#ffe0c9;font-size:clamp(13px,1.1vw,18px);font-weight:600}
+.estimate .pulse{width:7px;height:7px}
+dialog{width:min(600px,94vw);padding:0;max-height:88dvh;overscroll-behavior:contain;background:#1c1314;color:#f3e6dc;scrollbar-color:#81503b #1c1314}
+.heading{position:sticky;top:0;background:#1c1314;border-bottom:1px solid #ffffff20;display:flex;align-items:center;justify-content:space-between;padding:12px 5%}
+#close{position:static;flex-shrink:0}
+article{padding:8px 5% 18px}
+dialog h3{margin-top:24px;color:#ffac78;font-size:18px}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px}
+dialog a{text-underline-offset:4px}
+.math,dl{font-variant-numeric:tabular-nums;background:#35211d;border-radius:12px;padding:14px;line-height:1.8;white-space:pre-line;font-weight:650}
+dl{display:grid;grid-template-columns:1fr auto;gap:5px 10px;font-size:14px}
+dd{margin:0;text-align:right}
+dl :nth-last-child(-n+2){border-top:1px solid #ffffff35;padding-top:6px;color:#ffae78}
+@media(max-width:480px){dialog{font-size:14px}dl{font-size:12px;padding:10px}.math{font-size:13px}}
+#scene canvas{touch-action:none;user-select:none}
+header,footer{pointer-events:none}
+header button,footer .panel{pointer-events:auto}
